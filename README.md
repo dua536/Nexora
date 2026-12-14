@@ -1,92 +1,273 @@
+<div align="center">
+
 # NEXORA
 
-**Intelligent Automation Suite**  
-Desktop Automation & File Management Platform
+### Intelligent Automation Suite
 
-*Automate. Organize. Optimize. Powered by intelligent workflows.*
+**Automate. Organize. Optimize.**
 
-A warm, minimalist **Windows desktop automation app** (Python 3.12 · PySide6 · SQLite) that organises files,
-renames them in bulk, runs rules on new files, schedules tasks and creates verified backups.
-An optional AI assistant (Groq) turns plain-language requests into rules that **you review before saving**.
+A warm, minimalist **Windows desktop app** that organizes files, renames them in bulk, runs rules on new files,
+schedules tasks and creates verified backups, with an optional AI assistant.
 
-* Works fully **offline**. Only the optional AI Assistant needs internet.
-* **Safe by design:** previews and confirmation before every file change, no overwriting, no deleting, protected
-  system folders, path-traversal blocking, an operation journal and one-click **undo** for moves/renames.
-* All dashboard numbers come from the real SQLite database. There is no demo or placeholder data.
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
+![PySide6](https://img.shields.io/badge/UI-PySide6-41CD52?logo=qt&logoColor=white)
+![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white)
+![Offline](https://img.shields.io/badge/Works-Offline-8B5E3C)
 
-![Dashboard](docs/screenshots/dashboard.png)
+<br>
 
-## Pages
+<img src="docs/screenshots/nexora-dashboard.png" alt="NEXORA dashboard" width="100%">
 
-Dashboard · Automations · File Organizer · Bulk Renamer · Rule Builder · Folder Monitor · Scheduler ·
-Backup Manager · Activity History · AI Assistant · Settings. More screenshots are in `docs/screenshots/`.
-See [docs/user_guide.md](docs/user_guide.md).
+</div>
 
-## Install and run (Windows 10/11)
+---
 
-1. Install **Python 3.12 or newer** from python.org (tick "Add python.exe to PATH").
-2. Open PowerShell in this folder and run:
+## Table of Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [Safety First](#safety-first)
+- [Screenshots](#screenshots)
+- [Installation](#installation)
+- [Optional AI Assistant (Groq)](#optional-ai-assistant-groq)
+- [Tests and Code Quality](#tests-and-code-quality)
+- [Build the Windows Executable](#build-the-windows-executable)
+- [Project Structure](#project-structure)
+- [Tech Stack](#tech-stack)
+- [Good to Know](#good-to-know)
+- [Documentation](#documentation)
+
+---
+
+## Overview
+
+NEXORA is a **Desktop Automation & File Management Platform**. It takes care of the repetitive file work
+(sorting downloads, renaming batches, backing up folders) so you can focus on real work.
+
+- **Works fully offline.** Only the optional AI Assistant needs internet.
+- **Safe by design.** Every file change is previewed and confirmed first, and moves and renames can be undone.
+- **Real data only.** Every dashboard number comes from the SQLite database. There is no demo or placeholder data.
+
+---
+
+## Features
+
+| Feature | What it does |
+|---|---|
+| **Dashboard** | Live stats, activity chart, quick actions, recent activity and application status. |
+| **Automations** | Create, enable, pause and manage all your automation rules in one place. |
+| **File Organizer** | Sort and categorize files into folders by type, with a preview before anything moves. |
+| **Bulk Renamer** | Rename many files at once with patterns, then review the result before applying. |
+| **Rule Builder** | Build "if this, then that" rules that run automatically on matching files. |
+| **Folder Monitor** | Watch folders in real time and apply rules the moment new files appear. |
+| **Scheduler** | Run tasks on a schedule (daily, weekly or custom intervals). |
+| **Backup Manager** | Create verified backups of your important folders. |
+| **Activity History** | Full operation journal with one-click **undo** for moves and renames. |
+| **AI Assistant** | Describe what you want in plain language and get a rule to review before saving. |
+| **Settings** | Theme, data location, AI key and model selection. |
+
+---
+
+## Safety First
+
+NEXORA is built so it cannot quietly damage your files:
+
+- **Preview and confirm** before every file change.
+- **No overwriting and no deleting.** Existing files are never replaced.
+- **Protected system folders** are blocked from being touched.
+- **Path-traversal blocking** keeps operations inside the folders you choose.
+- **Operation journal and undo** for every move and rename.
+- **AI is sandboxed.** It cannot run code, shell commands or touch files.
+
+---
+
+## Screenshots
+
+<details>
+<summary><b>Click to view more pages</b></summary>
+
+<br>
+
+| | |
+|---|---|
+| ![Automations](docs/screenshots/automations.png) | ![Organizer](docs/screenshots/organizer.png) |
+| **Automations** | **File Organizer** |
+| ![Renamer](docs/screenshots/renamer.png) | ![Rules](docs/screenshots/rules.png) |
+| **Bulk Renamer** | **Rule Builder** |
+| ![Monitor](docs/screenshots/monitor.png) | ![Scheduler](docs/screenshots/scheduler.png) |
+| **Folder Monitor** | **Scheduler** |
+| ![Backup](docs/screenshots/backup.png) | ![History](docs/screenshots/history.png) |
+| **Backup Manager** | **Activity History** |
+| ![AI](docs/screenshots/ai.png) | ![Settings](docs/screenshots/settings.png) |
+| **AI Assistant** | **Settings** |
+
+</details>
+
+---
+
+## Installation
+
+### Requirements
+
+- Windows 10 or 11 (macOS and Linux also work for development)
+- **Python 3.12 or newer** from [python.org](https://www.python.org/downloads/) (tick *Add python.exe to PATH*)
+
+### Run from source
 
 ```powershell
+# 1. Clone the repository
+git clone https://github.com/dua536/Nexora.git
+cd Nexora
+
+# 2. Create and activate a virtual environment
 python -m venv .venv
 .venv\Scripts\Activate.ps1
+
+# 3. Install dependencies
 pip install -r requirements.txt
+
+# 4. Launch the app
 python main.py
 ```
 
-(macOS/Linux work for development too: `source .venv/bin/activate`.)
+On macOS or Linux, activate with `source .venv/bin/activate`.
 
-The database (`autopilot_pro.db`) and logs are created automatically in `%APPDATA%\AutoPilotPro\`
-(`~/.autopilot_pro/` on Linux/macOS). Override the location with the `AUTOPILOT_DATA_DIR` environment variable.
+> **Tip:** If PowerShell blocks the activation script, run
+> `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned` first.
 
-## Configure the optional Groq AI Assistant
+### Where your data lives
 
-The app launches and works without a key. To enable the assistant:
+The database and logs are created automatically in `%APPDATA%\AutoPilotPro\`
+(`~/.autopilot_pro/` on Linux and macOS). Change the location with the `AUTOPILOT_DATA_DIR` environment variable.
 
-**Option A, recommended (secure storage):** open *Settings → AI Assistant (Groq)*, paste the key and press
-*Save key*. It is stored in the Windows Credential Manager through `keyring`, never in the database or a file.
-Press *Test connection* to verify it (this also lists the models your account can use).
+---
 
-**Option B, environment / `.env`:** copy `.env.example` to `.env` and fill in `GROQ_API_KEY=`
-(optionally `GROQ_MODEL=`). The key in secure storage wins if both exist. Never commit `.env`.
+## Optional AI Assistant (Groq)
 
-Model: choose any model in *Settings → Model* (default `llama-3.3-70b-versatile`; Groq's model list changes over
-time, so use *Test connection* to see what is currently available to you).
+NEXORA launches and works without a key. To enable the assistant:
 
-Privacy: only the sentence you type is sent to Groq. File names and file contents are never sent. The AI's answer is
-parsed as data, validated with Pydantic, shown for review/editing, and only then saved. It cannot run code, shell
-commands or touch files; answers containing keys such as `command`/`script`/`shell` are rejected.
+**Option A: secure storage (recommended)**
+Open *Settings → AI Assistant (Groq)*, paste your key and press **Save key**. It is stored in the Windows
+Credential Manager through `keyring`, never in the database or a file. Press **Test connection** to verify it.
 
-## Tests and code quality
+**Option B: `.env` file**
 
 ```powershell
-pytest            # 150+ automated tests (backend + GUI, runs headless)
+copy .env.example .env
+```
+
+Then edit `.env`:
+
+```env
+GROQ_API_KEY=your_groq_api_key_here
+GROQ_MODEL=llama-3.3-70b-versatile
+```
+
+The key in secure storage wins if both exist. **Never commit your `.env` file.**
+
+**Privacy:** only the sentence you type is sent to Groq. File names and file contents are never sent. The AI's
+answer is parsed as data, validated with Pydantic, shown for your review and only then saved. Answers containing
+keys such as `command`, `script` or `shell` are rejected.
+
+---
+
+## Tests and Code Quality
+
+```powershell
+pytest            # 150+ automated tests (backend and GUI, runs headless)
 ruff check .      # linting
 ```
 
 GUI tests use `pytest-qt` with Qt's offscreen platform, so no display is needed.
 
-## Build the Windows executable
+---
+
+## Build the Windows Executable
 
 ```powershell
 build_windows.bat
 ```
 
-or manually: `pip install -r requirements.txt` then `pyinstaller AutoPilotPro.spec --noconfirm --clean`.
-Result: `dist\AutoPilotPro\AutoPilotPro.exe` (a folder build; zip and share the whole `AutoPilotPro` folder).
-Verify a build with `dist\AutoPilotPro\AutoPilotPro.exe --selftest` (visits every page, checks bundled assets and
-the database, prints `SELFTEST OK`). Icons/images/theme are bundled by the spec and located through
-`app.config.resource_path`, so they load correctly after packaging.
+Or manually:
 
-## Project layout
+```powershell
+pip install -r requirements.txt
+pyinstaller AutoPilotPro.spec --noconfirm --clean
+```
 
-See [docs/architecture.md](docs/architecture.md). In short: `app/ui` (PySide6 pages) → `app/services` and
-`app/core` (file logic, rule engine; Qt-free and unit tested) → `app/database` (SQLAlchemy + SQLite) and `app/ai`
-(Groq). `assets/` holds icons and illustrations; `tools/` regenerates assets and screenshots.
+The result is `dist\AutoPilotPro\AutoPilotPro.exe`. Zip and share the whole `AutoPilotPro` folder.
 
-## Good to know
+Verify a build with:
 
-* The folder monitor and scheduler run **while NEXORA is open** (closing the window quits the app).
-* Scheduled "organise" tasks move files without a preview. You must tick an acknowledgement when creating them, and
-  every move can be undone from *Activity History → Undo journal*.
-* Copies made by "copy" rules and backups are never auto-deleted and are not "undoable" for that reason.
+```powershell
+dist\AutoPilotPro\AutoPilotPro.exe --selftest
+```
+
+It visits every page, checks bundled assets and the database, and prints `SELFTEST OK`.
+
+---
+
+## Project Structure
+
+```text
+Nexora/
+├── main.py              # Application entry point
+├── app/
+│   ├── ui/              # PySide6 pages and widgets
+│   ├── services/        # File organizer, renamer, monitor, scheduler, backup
+│   ├── core/            # Rule engine and validation (Qt-free, unit tested)
+│   ├── database/        # SQLAlchemy models and SQLite access
+│   ├── ai/              # Groq client, key storage, response parser
+│   ├── workers/         # Background workers
+│   └── styles/          # Theme (QSS)
+├── assets/              # Icons and illustrations
+├── tests/               # Automated tests
+├── tools/               # Asset and screenshot generators
+├── docs/                # User guide, architecture, screenshots
+├── requirements.txt
+└── build_windows.bat
+```
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Language | Python 3.12+ |
+| UI | PySide6 (Qt) |
+| Database | SQLite via SQLAlchemy 2 |
+| File watching | watchdog |
+| Scheduling | APScheduler |
+| AI (optional) | Groq API, validated with Pydantic |
+| Secrets | keyring (Windows Credential Manager) |
+| Testing | pytest, pytest-qt |
+| Linting | ruff |
+| Packaging | PyInstaller |
+
+---
+
+## Good to Know
+
+- The folder monitor and scheduler run **while NEXORA is open**. Closing the window quits the app.
+- Scheduled "organize" tasks move files without a preview. You must tick an acknowledgement when creating them,
+  and every move can be undone from *Activity History → Undo journal*.
+- Copies made by "copy" rules, and backups, are never auto-deleted and are not undoable for that reason.
+
+---
+
+## Documentation
+
+- [User Guide](docs/user_guide.md)
+- [Architecture](docs/architecture.md)
+
+---
+
+<div align="center">
+
+**NEXORA** · Intelligent Automation Suite
+
+Made with care by [dua536](https://github.com/dua536)
+
+</div>
